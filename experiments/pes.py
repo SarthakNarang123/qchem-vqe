@@ -6,7 +6,8 @@ UCCSD and the hardware-efficient ansatz (HEA), both optimized with L-BFGS-B
 using parameter-shift gradients. HEA uses several random restarts (it has
 many local minima); we keep the best and also store all restarts.
 
-Run:  python experiments/pes.py          (~15 min on a laptop CPU)
+Run:  python experiments/pes.py [SYSTEM ...]   (~1 h total on a laptop CPU)
+Results for each system are merged into results/pes.json.
 """
 import time
 
@@ -24,7 +25,9 @@ SYSTEMS = {
     "LiH-6q": (lambda r: lih(r, "sigma"), np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3), 3),
     "LiH-10q": (lambda r: lih(r, "full-valence"), np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3), None),
 }
-HEA_RESTARTS = 4
+# Random restarts for the HEA. LiH-6q has 48 HEA parameters and each restart
+# costs ~1-2 min there, so it gets fewer restarts than H2.
+HEA_RESTARTS = {"H2": 4, "LiH-6q": 2}
 
 
 def run_system(name):
@@ -44,7 +47,7 @@ def run_system(name):
             hea = hardware_efficient(qp.n_qubits, hea_layers, qp.hf_index)
             rng = np.random.default_rng(int(r * 1000))
             runs = [run_vqe(hea, qp.hamiltonian, "lbfgsb", rng.uniform(-np.pi, np.pi, hea.n_params) * 0.3)
-                    for _ in range(HEA_RESTARTS)]
+                    for _ in range(HEA_RESTARTS[name])]
             row.update(hea=min(x.energy for x in runs), hea_all=[x.energy for x in runs],
                        hea_params=hea.n_params, hea_evals=sum(x.n_evals for x in runs))
         rows.append(row)
@@ -68,8 +71,10 @@ def equilibrium(r, e):
 
 
 if __name__ == "__main__":
-    out = {}
-    for name in SYSTEMS:
+    import sys
+    from common import RESULTS, load_json
+    out = load_json("pes.json") if (RESULTS / "pes.json").exists() else {}
+    for name in sys.argv[1:] or SYSTEMS:
         rows = run_system(name)
         r = [x["r"] for x in rows]
         eq = {m: equilibrium(r, [x[m] for x in rows]) for m in ("hf", "fci", "cas", "uccsd", "hea") if m in rows[0]}

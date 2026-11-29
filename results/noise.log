@@ -1,0 +1,55 @@
+shots H2/UCCSD n=10 std=5.35e-02
+shots H2/UCCSD n=30 std=3.53e-02
+shots H2/UCCSD n=100 std=1.83e-02
+shots H2/UCCSD n=300 std=1.17e-02
+shots H2/UCCSD n=1000 std=6.41e-03
+shots H2/UCCSD n=3000 std=3.41e-03
+shots H2/UCCSD n=10000 std=2.08e-03
+shots H2/UCCSD n=30000 std=1.11e-03
+shots H2/UCCSD n=100000 std=6.03e-04
+shots LiH-6q/UCCSD n=10 std=5.64e-02
+shots LiH-6q/UCCSD n=30 std=2.86e-02
+shots LiH-6q/UCCSD n=100 std=1.61e-02
+shots LiH-6q/UCCSD n=300 std=9.02e-03
+shots LiH-6q/UCCSD n=1000 std=4.75e-03
+shots LiH-6q/UCCSD n=3000 std=2.86e-03
+shots LiH-6q/UCCSD n=10000 std=1.55e-03
+shots LiH-6q/UCCSD n=30000 std=8.36e-04
+shots LiH-6q/UCCSD n=100000 std=5.25e-04
+spsa shots=100 seed=0 err=4.38e-04
+spsa shots=100 seed=1 err=1.36e-02
+spsa shots=100 seed=2 err=2.86e-03
+spsa shots=100 seed=3 err=2.09e-03
+spsa shots=100 seed=4 err=3.90e-03
+spsa shots=1000 seed=0 err=1.35e-04
+spsa shots=1000 seed=1 err=1.51e-03
+spsa shots=1000 seed=2 err=1.73e-04
+spsa shots=1000 seed=3 err=6.13e-05
+spsa shots=1000 seed=4 err=1.05e-03
+spsa shots=10000 seed=0 err=4.19e-05
+spsa shots=10000 seed=1 err=2.67e-05
+spsa shots=10000 seed=2 err=6.44e-05
+spsa shots=10000 seed=3 err=1.98e-05
+spsa shots=10000 seed=4 err=3.39e-05
+depol H2/UCCSD p2=0e+00 fixed=1.58e-14 rich=1.11e-15
+depol H2/UCCSD p2=1e-04 fixed=4.59e-03 rich=2.83e-07
+depol H2/UCCSD p2=3e-04 fixed=1.37e-02 rich=7.61e-06
+depol H2/UCCSD p2=1e-03 fixed=4.50e-02 rich=2.61e-04
+depol H2/UCCSD p2=3e-03 fixed=1.29e-01 rich=5.58e-03
+depol H2/UCCSD p2=1e-02 fixed=3.67e-01 rich=9.81e-02
+depol H2/UCCSD p2=3e-02 fixed=7.44e-01 rich=5.27e-01
+depol H2/HEA-L1 p2=0e+00 fixed=2.73e-14 rich=2.40e-14
+depol H2/HEA-L1 p2=1e-04 fixed=4.35e-04 rich=2.66e-10
+depol H2/HEA-L1 p2=3e-04 fixed=1.31e-03 rich=7.16e-09
+depol H2/HEA-L1 p2=1e-03 fixed=4.35e-03 rich=2.63e-07
+depol H2/HEA-L1 p2=3e-03 fixed=1.30e-02 rich=6.94e-06
+depol H2/HEA-L1 p2=1e-02 fixed=4.27e-02 rich=2.37e-04
+depol H2/HEA-L1 p2=3e-02 fixed=1.23e-01 rich=5.15e-03
+depol LiH-6q/UCCSD p2=0e+00 fixed=9.89e-13 rich=6.13e-13
+depol LiH-6q/UCCSD p2=1e-04 fixed=1.10e-02 rich=9.34e-06
+depol LiH-6q/UCCSD p2=3e-04 fixed=3.24e-02 rich=2.36e-04
+depol LiH-6q/UCCSD p2=1e-03 fixed=1.02e-01 rich=6.20e-03
+depol LiH-6q/UCCSD p2=3e-03 fixed=2.61e-01 rich=7.15e-02
+depol LiH-6q/UCCSD p2=1e-02 fixed=5.59e-01 rich=3.82e-01
+depol LiH-6q/UCCSD p2=3e-02 fixed=7.86e-01 rich=7.19e-01
+wrote results\noise.json

@@ -20,7 +20,7 @@ plt.rcParams.update({
     "lines.linewidth": 2, "legend.frameon": False, "figure.facecolor": "#fcfcfb", "axes.facecolor": "#fcfcfb",
 })
 METHOD = {"hf": ("Hartree-Fock", C1, "--", "s"), "uccsd": ("VQE-UCCSD", C2, "-", "o"),
-          "hea": ("VQE-HEA (best of 4)", C3, ":", "^")}
+          "hea": ("VQE-HEA (best restart)", C3, ":", "^")}
 
 
 def chem_acc_band(ax):
