@@ -60,7 +60,8 @@ def uccsd_excitations(n_orbitals: int, n_alpha: int, n_beta: int) -> List[Tuple[
     return doubles + singles
 
 
-def uccsd(n_orbitals: int, n_alpha: int, n_beta: int, encoding: str = "jw") -> Circuit:
+def uccsd(n_orbitals: int, n_alpha: int, n_beta: int, encoding: str = "jw",
+          order: str = "doubles-first") -> Circuit:
     """Disentangled (first-order Trotterized) UCCSD:
 
         |psi> = prod_k exp(theta_k (T_k - T_k^+)) |HF>.
@@ -73,6 +74,13 @@ def uccsd(n_orbitals: int, n_alpha: int, n_beta: int, encoding: str = "jw") -> C
     enc = Encoding(encoding, n)
     occ = list(range(n_alpha)) + [n_orbitals + i for i in range(n_beta)]
     excs = uccsd_excitations(n_orbitals, n_alpha, n_beta)
+    n_doubles = sum(len(o) == 2 for o, _ in excs)
+    if order == "singles-first":
+        excs = excs[n_doubles:] + excs[:n_doubles]
+    elif order == "reversed":
+        excs = excs[::-1]
+    elif order != "doubles-first":
+        raise ValueError(f"unknown order {order!r}")
     circ = Circuit(n, len(excs), enc.encode_state(occ))
     for k, (o, v) in enumerate(excs):
         gen = enc.encode(excitation_generator(o, v, n))
@@ -82,3 +90,22 @@ def uccsd(n_orbitals: int, n_alpha: int, n_beta: int, encoding: str = "jw") -> C
             assert abs(c.real) < 1e-12, "generator must be anti-Hermitian"
             circ.ops.append(PauliRotation(key, k, -2.0 * c.imag))
     return circ
+
+
+def taper_circuit(circ: Circuit, fixed, hf_index: int) -> Circuit:
+    """Apply qubit tapering to a circuit made only of Pauli rotations.
+
+    Valid when every rotation's Pauli string has only I/Z on the removed
+    qubits (true for number-conserving excitations in the parity encoding)
+    and the input state is an eigenstate of those Z's. Each such Z is then
+    replaced by its eigenvalue; a -1 flips the sign of the rotation angle.
+    """
+    from .hamiltonian import taper_key  # local import avoids a module cycle
+
+    out = Circuit(circ.n_qubits - len(fixed), circ.n_params, hf_index)
+    for op in circ.ops:
+        if not isinstance(op, PauliRotation):
+            raise ValueError("only Pauli-rotation circuits can be tapered")
+        sign, key = taper_key(op.key, fixed, circ.n_qubits)
+        out.ops.append(PauliRotation(key, op.param, sign * op.coeff))
+    return out

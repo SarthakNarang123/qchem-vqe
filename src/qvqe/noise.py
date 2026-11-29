@@ -89,12 +89,36 @@ class ShotNoiseEnergy:
 
     def estimate_from_state(self, psi: np.ndarray) -> float:
         n = self.H.n_qubits
-        e = self.H.constant().real
-        for (gates, masks), members in zip(self.plans, self.groups):
+
+        def probs(gates):
             phi = psi
             for q, u in gates:
                 phi = apply_gate1(u, q, phi, n)
-            probs = np.abs(phi) ** 2
+            return np.abs(phi) ** 2
+
+        return self._estimate(probs)
+
+    def estimate_from_density_matrix(self, rho: np.ndarray) -> float:
+        """Sample from a (noisy) density matrix. The measurement-basis
+        rotations are applied noiselessly; readout error is not modeled."""
+        n = self.H.n_qubits
+        sim = DensityMatrixSimulator(n, 0.0, 0.0)
+
+        def probs(gates):
+            r = rho.reshape(-1)
+            for q, u in gates:
+                r = sim._u1(r, u, q)
+            return np.clip(np.real(np.diagonal(r.reshape(1 << n, 1 << n))), 0, None)
+
+        return self._estimate(probs)
+
+    def _estimate(self, probs_for) -> float:
+        """Sum of sampled term averages; ``probs_for(gates)`` returns the
+        computational-basis distribution after the group's basis change."""
+        n = self.H.n_qubits
+        e = self.H.constant().real
+        for (gates, masks), members in zip(self.plans, self.groups):
+            probs = probs_for(gates)
             counts = self.rng.multinomial(self.shots, probs / probs.sum())
             for key, mask in zip(members, masks):
                 # after rotation the term is Z^mask: eigenvalue (-1)^{|mask & b|}
@@ -146,6 +170,53 @@ def native_statevector(native: Sequence[object], n: int, initial_index: int) -> 
 def gate_counts(native: Sequence[object]) -> dict:
     n2 = sum(isinstance(g, CNOT) for g in native)
     return {"cnot": n2, "one_qubit": len(native) - n2}
+
+
+def peephole(native: Sequence[object], tol: float = 1e-10) -> List[object]:
+    """Cancel and merge adjacent gates (a simple peephole optimizer).
+
+    Walk the gate list keeping, per qubit, a stack of the output gates that
+    touch it:
+    * two 1-qubit gates adjacent on a qubit are multiplied into one; if the
+      product is the identity (up to global phase), both disappear;
+    * two identical CNOTs adjacent on both their qubits cancel.
+    A cancellation can expose a new adjacent pair (B+ CNOT CNOT B -> nothing),
+    which the stacks handle naturally. The output equals the input up to a
+    global phase. Commuting gates are never reordered, so it is not optimal.
+    """
+    out: List[object] = []
+    stacks: dict = {}
+
+    def top(q):
+        st = stacks.get(q)
+        return st[-1] if st else None
+
+    for g in native:
+        if isinstance(g, CNOT):
+            j = top(g.control)
+            prev = out[j] if j is not None else None
+            if (j is not None and j == top(g.target) and isinstance(prev, CNOT)
+                    and (prev.control, prev.target) == (g.control, g.target)):
+                out[j] = None
+                stacks[g.control].pop()
+                stacks[g.target].pop()
+                continue
+            out.append(g)
+            for q in (g.control, g.target):
+                stacks.setdefault(q, []).append(len(out) - 1)
+        else:
+            j = top(g.qubit)
+            if j is not None and isinstance(out[j], Gate1):
+                m = g.matrix @ out[j].matrix
+                if abs(m[0, 1]) < tol and abs(m[1, 0]) < tol and abs(m[0, 0] - m[1, 1]) < tol:
+                    out[j] = None
+                    stacks[g.qubit].pop()
+                else:
+                    out[j] = Gate1(g.qubit, m, "U")
+                continue
+            out.append(g)
+            stacks.setdefault(g.qubit, []).append(len(out) - 1)
+    return [g for g in out if g is not None]
 
 
 def fold(native: Sequence[object], scale: int) -> List[object]:
@@ -208,15 +279,22 @@ class DepolarizingEnergy:
     """Energy Tr(H rho(theta)) under gate-level depolarizing noise (exact
     expectation, i.e. infinite shots), optionally with folded noise scale."""
 
-    def __init__(self, circuit: Circuit, hamiltonian: PauliSum, p1: float, p2: float, scale: int = 1):
-        self.circuit, self.scale = circuit, scale
+    def __init__(self, circuit: Circuit, hamiltonian: PauliSum, p1: float, p2: float, scale: int = 1,
+                 optimize: bool = False):
+        self.circuit, self.scale, self.optimize = circuit, scale, optimize
         self.H = hamiltonian.to_sparse()
         self.sim = DensityMatrixSimulator(circuit.n_qubits, p1, p2)
 
+    def native(self, theta) -> List[object]:
+        """Compiled (optionally peephole-optimized), then folded gate list."""
+        nat = compile_native(self.circuit, theta)
+        return fold(peephole(nat) if self.optimize else nat, self.scale)
+
+    def density_matrix(self, theta) -> np.ndarray:
+        return self.sim.run(self.native(theta), self.circuit.initial_index)
+
     def __call__(self, theta) -> float:
-        native = fold(compile_native(self.circuit, theta), self.scale)
-        rho = self.sim.run(native, self.circuit.initial_index)
-        return float((self.H @ rho).trace().real)
+        return float((self.H @ self.density_matrix(theta)).trace().real)
 
 
 def zne(energies: Sequence[float], scales: Sequence[int], order: int = 1) -> float:

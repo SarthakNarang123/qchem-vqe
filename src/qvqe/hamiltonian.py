@@ -73,25 +73,41 @@ def sector_ground_state(qp: QubitProblem):
     return float(w[0]), psi
 
 
-def taper(op: PauliSum, fixed: Dict[int, int]) -> PauliSum:
-    """Remove qubits on which ``op`` acts only as I or Z, fixing Z -> eigenvalue.
+def taper_key(key, fixed: Dict[int, int], n_qubits: int):
+    """Taper one Pauli string. Returns (sign, new key on the kept qubits).
 
-    ``fixed`` maps qubit -> eigenvalue (+1 or -1). The remaining qubits are
-    renumbered in order. Raises if ``op`` has an X/Y on a removed qubit, since
-    then that qubit's Z is not a symmetry.
+    ``fixed`` maps qubit -> eigenvalue (+1 or -1). Each removed qubit must
+    carry I or Z; a Z is replaced by its eigenvalue. Raises if the string has
+    X/Y on a removed qubit, since then that qubit's Z is not a symmetry.
     """
-    keep = [q for q in range(op.n_qubits) if q not in fixed]
-    out = PauliSum(len(keep))
-    for (x, z), c in op.terms.items():
-        for q, ev in fixed.items():
-            if (x >> q) & 1:
-                raise ValueError(f"qubit {q} is not a Z2 symmetry of this operator")
-            if (z >> q) & 1:
-                c *= ev
-        nx = sum(((x >> q) & 1) << i for i, q in enumerate(keep))
-        nz = sum(((z >> q) & 1) << i for i, q in enumerate(keep))
-        out.add_term((nx, nz), c)
+    x, z = key
+    sign = 1
+    for q, ev in fixed.items():
+        if (x >> q) & 1:
+            raise ValueError(f"qubit {q} is not a Z2 symmetry of this operator")
+        if (z >> q) & 1:
+            sign *= ev
+    keep = [q for q in range(n_qubits) if q not in fixed]
+    nx = sum(((x >> q) & 1) << i for i, q in enumerate(keep))
+    nz = sum(((z >> q) & 1) << i for i, q in enumerate(keep))
+    return sign, (nx, nz)
+
+
+def taper(op: PauliSum, fixed: Dict[int, int]) -> PauliSum:
+    """Remove qubits on which ``op`` acts only as I or Z (see
+    :func:`taper_key`). The remaining qubits are renumbered in order."""
+    out = PauliSum(op.n_qubits - len(fixed))
+    for key, c in op.terms.items():
+        sign, new = taper_key(key, fixed, op.n_qubits)
+        out.add_term(new, sign * c)
     return out.simplify()
+
+
+def parity_symmetry_qubits(problem: MolecularProblem) -> Dict[int, int]:
+    """The two parity-encoding qubits fixed by particle-number conservation:
+    qubit m-1 = (-1)^{N_alpha}, qubit 2m-1 = (-1)^{N_alpha + N_beta}."""
+    m = problem.n_orbitals
+    return {m - 1: (-1) ** problem.n_alpha, 2 * m - 1: (-1) ** (problem.n_alpha + problem.n_beta)}
 
 
 def parity_tapered(problem: MolecularProblem) -> QubitProblem:
@@ -103,7 +119,7 @@ def parity_tapered(problem: MolecularProblem) -> QubitProblem:
     """
     qp = qubit_problem(problem, "parity")
     m = problem.n_orbitals
-    fixed = {m - 1: (-1) ** problem.n_alpha, 2 * m - 1: (-1) ** (problem.n_alpha + problem.n_beta)}
+    fixed = parity_symmetry_qubits(problem)
     keep = [q for q in range(2 * m) if q not in fixed]
     hf = sum(((qp.hf_index >> q) & 1) << i for i, q in enumerate(keep))
     return QubitProblem(taper(qp.hamiltonian, fixed), 2 * m - 2, hf, "parity-tapered",

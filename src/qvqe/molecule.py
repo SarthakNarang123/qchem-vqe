@@ -60,13 +60,17 @@ def build_problem(
     frozen: Sequence[int] = (),
     active: Optional[Sequence[int]] = None,
     name: str = "",
+    geometry: Optional[str] = None,
 ) -> MolecularProblem:
-    """Run RHF + FCI for a diatomic and extract active-space integrals.
+    """Run RHF + FCI for a diatomic (or any ``geometry`` string, in Angstrom)
+    and extract active-space integrals.
 
     ``frozen`` lists doubly-occupied MO indices to freeze; ``active`` lists MO
     indices kept in the active space (default: all non-frozen orbitals).
     """
-    mol = gto.M(atom=diatomic_geometry(atoms[0], atoms[1], bond_length), basis=basis,
+    if geometry is None:
+        geometry = diatomic_geometry(atoms[0], atoms[1], bond_length)
+    mol = gto.M(atom=geometry, basis=basis,
                 unit="Angstrom", verbose=0)
     mf = scf.RHF(mol)
     mf.conv_tol = 1e-11
@@ -129,3 +133,12 @@ def lih(r: float, active: str = "full-valence") -> MolecularProblem:
     if active == "none":
         return build_problem(("Li", "H"), r, name="LiH")
     raise ValueError(active)
+
+
+def h4_chain(r: float) -> MolecularProblem:
+    """Linear H4 / STO-3G with equal spacing r: 4 electrons in 4 orbitals ->
+    8 qubits. Stretching the chain makes the electrons strongly correlated,
+    the textbook case where single-reference methods (HF, and UCCSD from an HF
+    reference) degrade."""
+    geom = "; ".join(f"H 0 0 {i * r}" for i in range(4))
+    return build_problem(("H", "H"), r, geometry=geom, name="H4")
