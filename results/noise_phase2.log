@@ -1,0 +1,7 @@
+zne 1000 {'unmitigated': 41.135, 'zne_linear': 3.03, 'zne_richardson': 0.379} {'unmitigated': 8.163, 'zne_linear': 13.458, 'zne_richardson': 21.177}
+zne 10000 {'unmitigated': 40.832, 'zne_linear': 2.864, 'zne_richardson': 0.507} {'unmitigated': 2.598, 'zne_linear': 4.433, 'zne_richardson': 7.3}
+zne 100000 {'unmitigated': 40.727, 'zne_linear': 2.621, 'zne_richardson': 0.17} {'unmitigated': 0.91, 'zne_linear': 1.544, 'zne_richardson': 2.397}
+spsa 100 median 3.419 mHa, within 1.6 mHa: 0.15
+spsa 1000 median 0.419 mHa, within 1.6 mHa: 1.00
+spsa 10000 median 0.041 mHa, within 1.6 mHa: 1.00
+wrote results\noise_phase2.json

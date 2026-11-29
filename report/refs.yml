@@ -1,0 +1,327 @@
+ref-peruzzo:
+  type: article
+  title: A variational eigenvalue solver on a photonic quantum processor
+  author: ["Peruzzo, Alberto", "McClean, Jarrod", "Shadbolt, Peter", "Yung, Man-Hong", "Zhou, Xiao-Qi", "Love, Peter J.", "Aspuru-Guzik, Alán", "O'Brien, Jeremy L."]
+  date: 2014
+  page-range: "4213"
+  parent:
+    type: periodical
+    title: Nature Communications
+    volume: 5
+
+ref-mcclean:
+  type: article
+  title: The theory of variational hybrid quantum-classical algorithms
+  author: ["McClean, Jarrod R.", "Romero, Jonathan", "Babbush, Ryan", "Aspuru-Guzik, Alán"]
+  date: 2016
+  page-range: "023023"
+  parent:
+    type: periodical
+    title: New Journal of Physics
+    volume: 18
+
+ref-kandala:
+  type: article
+  title: Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets
+  author: ["Kandala, Abhinav", "Mezzacapo, Antonio", "Temme, Kristan", "Takita, Maika", "Brink, Markus", "Chow, Jerry M.", "Gambetta, Jay M."]
+  date: 2017
+  page-range: 242-246
+  parent:
+    type: periodical
+    title: Nature
+    volume: 549
+
+ref-omalley:
+  type: article
+  title: Scalable quantum simulation of molecular energies
+  author: ["O'Malley, P. J. J.", "Babbush, R.", "Kivlichan, I. D.", "others"]
+  date: 2016
+  page-range: "031007"
+  parent:
+    type: periodical
+    title: Physical Review X
+    volume: 6
+
+ref-jw:
+  type: article
+  title: Über das Paulische Äquivalenzverbot
+  author: ["Jordan, Pascual", "Wigner, Eugene"]
+  date: 1928
+  page-range: 631-651
+  parent:
+    type: periodical
+    title: Zeitschrift für Physik
+    volume: 47
+
+ref-bk:
+  type: article
+  title: Fermionic quantum computation
+  author: ["Bravyi, Sergey B.", "Kitaev, Alexei Yu."]
+  date: 2002
+  page-range: 210-226
+  parent:
+    type: periodical
+    title: Annals of Physics
+    volume: 298
+
+ref-seeley:
+  type: article
+  title: The Bravyi-Kitaev transformation for quantum computation of electronic structure
+  author: ["Seeley, Jacob T.", "Richard, Martin J.", "Love, Peter J."]
+  date: 2012
+  page-range: "224109"
+  parent:
+    type: periodical
+    title: The Journal of Chemical Physics
+    volume: 137
+
+ref-havlicek:
+  type: article
+  title: Operator locality in the quantum simulation of fermionic models
+  author: ["Havlíček, Vojtěch", "Troyer, Matthias", "Whitfield, James D."]
+  date: 2017
+  page-range: "014111"
+  parent:
+    type: periodical
+    title: Physical Review A
+    volume: 95
+
+ref-bravyi-taper:
+  type: article
+  title: Tapering off qubits to simulate fermionic Hamiltonians
+  author: ["Bravyi, Sergey", "Gambetta, Jay M.", "Mezzacapo, Antonio", "Temme, Kristan"]
+  date: 2017
+  parent:
+    type: repository
+    title: arXiv
+  serial-number:
+    arxiv: "1701.08213"
+
+ref-szabo:
+  type: book
+  title: "Modern Quantum Chemistry: Introduction to Advanced Electronic Structure Theory"
+  author: ["Szabo, Attila", "Ostlund, Neil S."]
+  date: 1996
+  publisher: Dover
+
+ref-helgaker:
+  type: book
+  title: Molecular Electronic-Structure Theory
+  author: ["Helgaker, Trygve", "Jørgensen, Poul", "Olsen, Jeppe"]
+  date: 2000
+  publisher: Wiley
+
+ref-sto3g:
+  type: article
+  title: Self-consistent molecular-orbital methods. I. Use of Gaussian expansions of Slater-type atomic orbitals
+  author: ["Hehre, W. J.", "Stewart, R. F.", "Pople, J. A."]
+  date: 1969
+  page-range: 2657-2664
+  parent:
+    type: periodical
+    title: The Journal of Chemical Physics
+    volume: 51
+
+ref-pyscf:
+  type: article
+  title: Recent developments in the PySCF program package
+  author: ["Sun, Qiming", "others"]
+  date: 2020
+  page-range: "024109"
+  parent:
+    type: periodical
+    title: The Journal of Chemical Physics
+    volume: 153
+
+ref-openfermion:
+  type: article
+  title: "OpenFermion: the electronic structure package for quantum computers"
+  author: ["McClean, Jarrod R.", "others"]
+  date: 2020
+  page-range: "034014"
+  parent:
+    type: periodical
+    title: Quantum Science and Technology
+    volume: 5
+
+ref-romero:
+  type: article
+  title: Strategies for quantum computing molecular energies using the unitary coupled cluster ansatz
+  author: ["Romero, Jonathan", "Babbush, Ryan", "McClean, Jarrod R.", "Hempel, Cornelius", "Love, Peter J.", "Aspuru-Guzik, Alán"]
+  date: 2019
+  page-range: "014008"
+  parent:
+    type: periodical
+    title: Quantum Science and Technology
+    volume: 4
+
+ref-grimsley:
+  type: article
+  title: Is the Trotterized UCCSD ansatz chemically well-defined?
+  author: ["Grimsley, Harper R.", "Claudino, Daniel", "Economou, Sophia E.", "Barnes, Edwin", "Mayhall, Nicholas J."]
+  date: 2020
+  page-range: 1-6
+  parent:
+    type: periodical
+    title: Journal of Chemical Theory and Computation
+    volume: 16
+
+ref-mitarai:
+  type: article
+  title: Quantum circuit learning
+  author: ["Mitarai, K.", "Negoro, M.", "Kitagawa, M.", "Fujii, K."]
+  date: 2018
+  page-range: "032309"
+  parent:
+    type: periodical
+    title: Physical Review A
+    volume: 98
+
+ref-schuld:
+  type: article
+  title: Evaluating analytic gradients on quantum hardware
+  author: ["Schuld, Maria", "Bergholm, Ville", "Gogolin, Christian", "Izaac, Josh", "Killoran, Nathan"]
+  date: 2019
+  page-range: "032331"
+  parent:
+    type: periodical
+    title: Physical Review A
+    volume: 99
+
+ref-cobyla:
+  type: chapter
+  title: A direct search optimization method that models the objective and constraint functions by linear interpolation
+  author: ["Powell, M. J. D."]
+  date: 1994
+  page-range: 51-67
+  parent:
+    type: book
+    title: Advances in Optimization and Numerical Analysis
+    publisher: Kluwer Academic
+
+ref-lbfgsb:
+  type: article
+  title: A limited memory algorithm for bound constrained optimization
+  author: ["Byrd, Richard H.", "Lu, Peihuang", "Nocedal, Jorge", "Zhu, Ciyou"]
+  date: 1995
+  page-range: 1190-1208
+  parent:
+    type: periodical
+    title: SIAM Journal on Scientific Computing
+    volume: 16
+
+ref-spall92:
+  type: article
+  title: Multivariate stochastic approximation using a simultaneous perturbation gradient approximation
+  author: ["Spall, James C."]
+  date: 1992
+  page-range: 332-341
+  parent:
+    type: periodical
+    title: IEEE Transactions on Automatic Control
+    volume: 37
+
+ref-spall98:
+  type: article
+  title: Implementation of the simultaneous perturbation algorithm for stochastic optimization
+  author: ["Spall, James C."]
+  date: 1998
+  page-range: 817-823
+  parent:
+    type: periodical
+    title: IEEE Transactions on Aerospace and Electronic Systems
+    volume: 34
+
+ref-verteletskyi:
+  type: article
+  title: Measurement optimization in the variational quantum eigensolver using a minimum clique cover
+  author: ["Verteletskyi, Vladyslav", "Yen, Tzu-Ching", "Izmaylov, Artur F."]
+  date: 2020
+  page-range: "124114"
+  parent:
+    type: periodical
+    title: The Journal of Chemical Physics
+    volume: 152
+
+ref-nielsen:
+  type: book
+  title: Quantum Computation and Quantum Information
+  author: ["Nielsen, Michael A.", "Chuang, Isaac L."]
+  date: 2010
+  edition: 10th anniversary
+  publisher: Cambridge University Press
+
+ref-temme:
+  type: article
+  title: Error mitigation for short-depth quantum circuits
+  author: ["Temme, Kristan", "Bravyi, Sergey", "Gambetta, Jay M."]
+  date: 2017
+  page-range: "180509"
+  parent:
+    type: periodical
+    title: Physical Review Letters
+    volume: 119
+
+ref-li-benjamin:
+  type: article
+  title: Efficient variational quantum simulator incorporating active error minimization
+  author: ["Li, Ying", "Benjamin, Simon C."]
+  date: 2017
+  page-range: "021050"
+  parent:
+    type: periodical
+    title: Physical Review X
+    volume: 7
+
+ref-giurgica:
+  type: article
+  title: Digital zero noise extrapolation for quantum error mitigation
+  author: ["Giurgica-Tiron, Tudor", "Hindy, Yousef", "LaRose, Ryan", "Mari, Andrea", "Zeng, William J."]
+  date: 2020
+  parent:
+    type: proceedings
+    title: IEEE International Conference on Quantum Computing and Engineering (QCE)
+
+ref-yordanov:
+  type: article
+  title: Efficient quantum circuits for quantum computational chemistry
+  author: ["Yordanov, Yordan S.", "Arvidsson-Shukur, David R. M.", "Barnes, Crispin H. W."]
+  date: 2020
+  page-range: "062612"
+  parent:
+    type: periodical
+    title: Physical Review A
+    volume: 102
+
+ref-preskill:
+  type: article
+  title: Quantum computing in the NISQ era and beyond
+  author: ["Preskill, John"]
+  date: 2018
+  page-range: "79"
+  parent:
+    type: periodical
+    title: Quantum
+    volume: 2
+
+ref-cao:
+  type: article
+  title: Quantum chemistry in the age of quantum computing
+  author: ["Cao, Yudong", "Romero, Jonathan", "Olson, Jonathan P.", "others"]
+  date: 2019
+  page-range: 10856-10915
+  parent:
+    type: periodical
+    title: Chemical Reviews
+    volume: 119
+
+ref-grimsley-adapt:
+  type: article
+  title: An adaptive variational algorithm for exact molecular simulations on a quantum computer
+  author: ["Grimsley, Harper R.", "Economou, Sophia E.", "Barnes, Edwin", "Mayhall, Nicholas J."]
+  date: 2019
+  page-range: "3007"
+  parent:
+    type: periodical
+    title: Nature Communications
+    volume: 10

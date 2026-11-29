@@ -1,0 +1,530 @@
+[
+ {
+  "molecule": "H2",
+  "mapping": "jw",
+  "n_qubits": 4,
+  "n_terms": 15,
+  "mean_weight": 2.2857142857142856,
+  "max_weight": 4,
+  "qwc_groups": 5,
+  "n_rotations": 12,
+  "mean_rotation_weight": 3.3333333333333335,
+  "naive": {
+   "cnot": 56,
+   "one_qubit": 92
+  },
+  "peephole": {
+   "cnot": 52,
+   "one_qubit": 43
+  },
+  "vqe_error": 8.881784197001252e-16,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.004149512494095786
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.012394665517699854
+   },
+   {
+    "p2": 0.001,
+    "error": 0.04069559230051367
+   },
+   {
+    "p2": 0.003,
+    "error": 0.11698531816864977
+   }
+  ],
+  "shots_1000": {
+   "std": 0.006407854093305252,
+   "std_ci95": [
+    0.0056868508008693745,
+    0.007197111923741562
+   ],
+   "mean_error": 4.830076721384913e-05,
+   "total_shots": 5000
+  }
+ },
+ {
+  "molecule": "H2",
+  "mapping": "parity",
+  "n_qubits": 4,
+  "n_terms": 15,
+  "mean_weight": 2.4285714285714284,
+  "max_weight": 4,
+  "qwc_groups": 2,
+  "n_rotations": 12,
+  "mean_rotation_weight": 2.5833333333333335,
+  "naive": {
+   "cnot": 38,
+   "one_qubit": 52
+  },
+  "peephole": {
+   "cnot": 36,
+   "one_qubit": 24
+  },
+  "vqe_error": 8.881784197001252e-16,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.003559931991559795
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.01064349688012678
+   },
+   {
+    "p2": 0.001,
+    "error": 0.035059112576162565
+   },
+   {
+    "p2": 0.003,
+    "error": 0.10169150439073493
+   }
+  ],
+  "shots_1000": {
+   "std": 0.007654768886524584,
+   "std_ci95": [
+    0.006851937103910031,
+    0.008352113623863676
+   ],
+   "mean_error": 9.755748778816908e-06,
+   "total_shots": 2000
+  }
+ },
+ {
+  "molecule": "H2",
+  "mapping": "bk",
+  "n_qubits": 4,
+  "n_terms": 15,
+  "mean_weight": 2.4285714285714284,
+  "max_weight": 4,
+  "qwc_groups": 2,
+  "n_rotations": 12,
+  "mean_rotation_weight": 2.5833333333333335,
+  "naive": {
+   "cnot": 38,
+   "one_qubit": 52
+  },
+  "peephole": {
+   "cnot": 34,
+   "one_qubit": 24
+  },
+  "vqe_error": 8.881784197001252e-16,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.003373732734258672
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.010088330985162042
+   },
+   {
+    "p2": 0.001,
+    "error": 0.0332480280543026
+   },
+   {
+    "p2": 0.003,
+    "error": 0.09658234337378091
+   }
+  ],
+  "shots_1000": {
+   "std": 0.007654768886524584,
+   "std_ci95": [
+    0.006851937103910031,
+    0.008352113623863676
+   ],
+   "mean_error": 9.755748778816908e-06,
+   "total_shots": 2000
+  }
+ },
+ {
+  "molecule": "H2",
+  "mapping": "parity-tapered",
+  "n_qubits": 2,
+  "n_terms": 5,
+  "mean_weight": 1.5,
+  "max_weight": 2,
+  "qwc_groups": 2,
+  "n_rotations": 12,
+  "mean_rotation_weight": 1.6666666666666667,
+  "naive": {
+   "cnot": 16,
+   "one_qubit": 52
+  },
+  "peephole": {
+   "cnot": 10,
+   "one_qubit": 17
+  },
+  "vqe_error": 6.661338147750939e-16,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.0009771583564754938
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.00292819605610517
+   },
+   {
+    "p2": 0.001,
+    "error": 0.009722515880930649
+   },
+   {
+    "p2": 0.003,
+    "error": 0.028843655041354666
+   }
+  ],
+  "shots_1000": {
+   "std": 0.006892398557285288,
+   "std_ci95": [
+    0.0062256548517542155,
+    0.007530693242804743
+   ],
+   "mean_error": 0.00024235764571756135,
+   "total_shots": 2000
+  }
+ },
+ {
+  "molecule": "LiH-6q",
+  "mapping": "jw",
+  "n_qubits": 6,
+  "n_terms": 118,
+  "mean_weight": 3.282051282051282,
+  "max_weight": 6,
+  "qwc_groups": 27,
+  "n_rotations": 40,
+  "mean_rotation_weight": 4.5,
+  "naive": {
+   "cnot": 280,
+   "one_qubit": 328
+  },
+  "peephole": {
+   "cnot": 256,
+   "one_qubit": 144
+  },
+  "vqe_error": 6.199485369506874e-13,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.010021345040041041
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.029599166845398095
+   },
+   {
+    "p2": 0.001,
+    "error": 0.0935368324120418
+   },
+   {
+    "p2": 0.003,
+    "error": 0.2432235745278586
+   }
+  ],
+  "shots_1000": {
+   "std": 0.004713650723098745,
+   "std_ci95": [
+    0.004316163016011005,
+    0.005091572500365014
+   ],
+   "mean_error": 0.00018626729144788357,
+   "total_shots": 27000
+  }
+ },
+ {
+  "molecule": "LiH-6q",
+  "mapping": "parity",
+  "n_qubits": 6,
+  "n_terms": 118,
+  "mean_weight": 3.4017094017094016,
+  "max_weight": 6,
+  "qwc_groups": 25,
+  "n_rotations": 40,
+  "mean_rotation_weight": 3.85,
+  "naive": {
+   "cnot": 228,
+   "one_qubit": 256
+  },
+  "peephole": {
+   "cnot": 216,
+   "one_qubit": 113
+  },
+  "vqe_error": 6.190603585309873e-13,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.011409224395443118
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.033743667888708195
+   },
+   {
+    "p2": 0.001,
+    "error": 0.10708064233581016
+   },
+   {
+    "p2": 0.003,
+    "error": 0.28068849292389775
+   }
+  ],
+  "shots_1000": {
+   "std": 0.005147233133898277,
+   "std_ci95": [
+    0.00463525560869292,
+    0.00561926715410597
+   ],
+   "mean_error": -0.000394033295752827,
+   "total_shots": 25000
+  }
+ },
+ {
+  "molecule": "LiH-6q",
+  "mapping": "bk",
+  "n_qubits": 6,
+  "n_terms": 118,
+  "mean_weight": 3.7094017094017095,
+  "max_weight": 6,
+  "qwc_groups": 38,
+  "n_rotations": 40,
+  "mean_rotation_weight": 4.8,
+  "naive": {
+   "cnot": 304,
+   "one_qubit": 364
+  },
+  "peephole": {
+   "cnot": 300,
+   "one_qubit": 160
+  },
+  "vqe_error": 6.252776074688882e-13,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.015972035078992697
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.046937217462379444
+   },
+   {
+    "p2": 0.001,
+    "error": 0.1458087455841417
+   },
+   {
+    "p2": 0.003,
+    "error": 0.3626702024241233
+   }
+  ],
+  "shots_1000": {
+   "std": 0.005608595142182476,
+   "std_ci95": [
+    0.005017981373653073,
+    0.00615520674634176
+   ],
+   "mean_error": -0.00017097718655190164,
+   "total_shots": 38000
+  }
+ },
+ {
+  "molecule": "LiH-6q",
+  "mapping": "parity-tapered",
+  "n_qubits": 4,
+  "n_terms": 100,
+  "mean_weight": 2.8282828282828283,
+  "max_weight": 4,
+  "qwc_groups": 25,
+  "n_rotations": 40,
+  "mean_rotation_weight": 3.15,
+  "naive": {
+   "cnot": 172,
+   "one_qubit": 256
+  },
+  "peephole": {
+   "cnot": 152,
+   "one_qubit": 113
+  },
+  "vqe_error": 6.226130722097878e-13,
+  "depolarizing": [
+   {
+    "p2": 0.0001,
+    "error": 0.007824032480372445
+   },
+   {
+    "p2": 0.0003,
+    "error": 0.023254895483321825
+   },
+   {
+    "p2": 0.001,
+    "error": 0.07505141282136663
+   },
+   {
+    "p2": 0.003,
+    "error": 0.20569600528811272
+   }
+  ],
+  "shots_1000": {
+   "std": 0.005235759958108557,
+   "std_ci95": [
+    0.004742485601585803,
+    0.0056892528141216005
+   ],
+   "mean_error": -0.0002326166494102111,
+   "total_shots": 25000
+  }
+ },
+ {
+  "molecule": "LiH-10q",
+  "mapping": "jw",
+  "n_qubits": 10,
+  "n_terms": 276,
+  "mean_weight": 4.509090909090909,
+  "max_weight": 10,
+  "qwc_groups": 57,
+  "n_rotations": 144,
+  "mean_rotation_weight": 6.611111111111111,
+  "naive": {
+   "cnot": 1616,
+   "one_qubit": 1232
+  },
+  "peephole": {
+   "cnot": 1456,
+   "one_qubit": 520
+  }
+ },
+ {
+  "molecule": "LiH-10q",
+  "mapping": "parity",
+  "n_qubits": 10,
+  "n_terms": 276,
+  "mean_weight": 4.836363636363636,
+  "max_weight": 10,
+  "qwc_groups": 77,
+  "n_rotations": 144,
+  "mean_rotation_weight": 6.027777777777778,
+  "naive": {
+   "cnot": 1448,
+   "one_qubit": 1504
+  },
+  "peephole": {
+   "cnot": 1328,
+   "one_qubit": 465
+  }
+ },
+ {
+  "molecule": "LiH-10q",
+  "mapping": "bk",
+  "n_qubits": 10,
+  "n_terms": 276,
+  "mean_weight": 5.127272727272727,
+  "max_weight": 9,
+  "qwc_groups": 95,
+  "n_rotations": 144,
+  "mean_rotation_weight": 6.006944444444445,
+  "naive": {
+   "cnot": 1442,
+   "one_qubit": 1444
+  },
+  "peephole": {
+   "cnot": 1328,
+   "one_qubit": 469
+  }
+ },
+ {
+  "molecule": "LiH-10q",
+  "mapping": "parity-tapered",
+  "n_qubits": 8,
+  "n_terms": 276,
+  "mean_weight": 4.261818181818182,
+  "max_weight": 8,
+  "qwc_groups": 77,
+  "n_rotations": 144,
+  "mean_rotation_weight": 5.430555555555555,
+  "naive": {
+   "cnot": 1276,
+   "one_qubit": 1504
+  },
+  "peephole": {
+   "cnot": 1140,
+   "one_qubit": 465
+  }
+ },
+ {
+  "molecule": "H4",
+  "mapping": "jw",
+  "n_qubits": 8,
+  "n_terms": 185,
+  "mean_weight": 3.9565217391304346,
+  "max_weight": 8,
+  "qwc_groups": 39,
+  "n_rotations": 160,
+  "mean_rotation_weight": 5.5,
+  "naive": {
+   "cnot": 1440,
+   "one_qubit": 1376
+  },
+  "peephole": {
+   "cnot": 1312,
+   "one_qubit": 575
+  }
+ },
+ {
+  "molecule": "H4",
+  "mapping": "parity",
+  "n_qubits": 8,
+  "n_terms": 185,
+  "mean_weight": 4.086956521739131,
+  "max_weight": 8,
+  "qwc_groups": 36,
+  "n_rotations": 160,
+  "mean_rotation_weight": 5.1125,
+  "naive": {
+   "cnot": 1316,
+   "one_qubit": 1312
+  },
+  "peephole": {
+   "cnot": 1210,
+   "one_qubit": 494
+  }
+ },
+ {
+  "molecule": "H4",
+  "mapping": "bk",
+  "n_qubits": 8,
+  "n_terms": 185,
+  "mean_weight": 4.108695652173913,
+  "max_weight": 7,
+  "qwc_groups": 35,
+  "n_rotations": 160,
+  "mean_rotation_weight": 5.1125,
+  "naive": {
+   "cnot": 1316,
+   "one_qubit": 1312
+  },
+  "peephole": {
+   "cnot": 1206,
+   "one_qubit": 492
+  }
+ },
+ {
+  "molecule": "H4",
+  "mapping": "parity-tapered",
+  "n_qubits": 6,
+  "n_terms": 165,
+  "mean_weight": 3.597560975609756,
+  "max_weight": 6,
+  "qwc_groups": 35,
+  "n_rotations": 160,
+  "mean_rotation_weight": 4.5,
+  "naive": {
+   "cnot": 1120,
+   "one_qubit": 1312
+  },
+  "peephole": {
+   "cnot": 1020,
+   "one_qubit": 492
+  }
+ }
+]

@@ -1,0 +1,17 @@
+H2 jw 4 15 2.29 {'cnot': 56, 'one_qubit': 92} {'cnot': 52, 'one_qubit': 43} [{'p2': 0.0001, 'error': 0.004149512494095786}]
+H2 parity 4 15 2.43 {'cnot': 38, 'one_qubit': 52} {'cnot': 36, 'one_qubit': 24} [{'p2': 0.0001, 'error': 0.003559931991559795}]
+H2 bk 4 15 2.43 {'cnot': 38, 'one_qubit': 52} {'cnot': 34, 'one_qubit': 24} [{'p2': 0.0001, 'error': 0.003373732734258672}]
+H2 parity-tapered 2 5 1.50 {'cnot': 16, 'one_qubit': 52} {'cnot': 10, 'one_qubit': 17} [{'p2': 0.0001, 'error': 0.0009771583564754938}]
+LiH-6q jw 6 118 3.28 {'cnot': 280, 'one_qubit': 328} {'cnot': 256, 'one_qubit': 144} [{'p2': 0.0001, 'error': 0.010021345040041041}]
+LiH-6q parity 6 118 3.40 {'cnot': 228, 'one_qubit': 256} {'cnot': 216, 'one_qubit': 113} [{'p2': 0.0001, 'error': 0.011409224395443118}]
+LiH-6q bk 6 118 3.71 {'cnot': 304, 'one_qubit': 364} {'cnot': 300, 'one_qubit': 160} [{'p2': 0.0001, 'error': 0.015972035078992697}]
+LiH-6q parity-tapered 4 100 2.83 {'cnot': 172, 'one_qubit': 256} {'cnot': 152, 'one_qubit': 113} [{'p2': 0.0001, 'error': 0.007824032480372445}]
+LiH-10q jw 10 276 4.51 {'cnot': 1616, 'one_qubit': 1232} {'cnot': 1456, 'one_qubit': 520} 
+LiH-10q parity 10 276 4.84 {'cnot': 1448, 'one_qubit': 1504} {'cnot': 1328, 'one_qubit': 465} 
+LiH-10q bk 10 276 5.13 {'cnot': 1442, 'one_qubit': 1444} {'cnot': 1328, 'one_qubit': 469} 
+LiH-10q parity-tapered 8 276 4.26 {'cnot': 1276, 'one_qubit': 1504} {'cnot': 1140, 'one_qubit': 465} 
+H4 jw 8 185 3.96 {'cnot': 1440, 'one_qubit': 1376} {'cnot': 1312, 'one_qubit': 575} 
+H4 parity 8 185 4.09 {'cnot': 1316, 'one_qubit': 1312} {'cnot': 1210, 'one_qubit': 494} 
+H4 bk 8 185 4.11 {'cnot': 1316, 'one_qubit': 1312} {'cnot': 1206, 'one_qubit': 492} 
+H4 parity-tapered 6 165 3.60 {'cnot': 1120, 'one_qubit': 1312} {'cnot': 1020, 'one_qubit': 492} 
+wrote results\mapping_ablation.json
