@@ -104,13 +104,13 @@ def noise_figures():
                   ("zne_richardson", "ZNE (Richardson, λ=1,3,5)", C2, "--", "s")]
         for key, lab, col, ls, mk in series:
             if key in rows[0]:
-                ax.loglog(p2, np.maximum(np.abs([x[key] for x in rows]), 1e-6) * 1e3, color=col, ls=ls,
+                ax.loglog(p2, np.maximum(np.abs([x[key] for x in rows]), 1e-12) * 1e3, color=col, ls=ls,
                           marker=mk, ms=4, label=lab)
         g = s["gates"]
         ax.set(xlabel="CNOT error p2 (p1 = p2/10)", title=f"{name}\n{g['cnot']} CNOTs, {g['one_qubit']} 1q gates")
         chem_acc_band(ax)
     axes[0].set_ylabel("|E − E_exact| (mHa)")
-    axes[0].legend(fontsize=7, loc="upper left")
+    axes[0].legend(fontsize=7, loc="lower right")
     fig.savefig(FIGURES / "depolarizing_sweep.png")
     plt.close(fig)
 

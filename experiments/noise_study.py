@@ -10,7 +10,7 @@ C. Depolarizing noise sweep (p2 = CNOT error, p1 = p2/10):
    - zero-noise extrapolation (folding scales 1, 3, 5; linear and Richardson).
    For UCCSD and HEA on H2 (4 qubits) and UCCSD on LiH-6q (evaluation only).
 
-Run:  python experiments/noise_study.py      (~10 min)
+Run:  python experiments/noise_study.py      (< 1 h)
 """
 import numpy as np
 from common import save_json

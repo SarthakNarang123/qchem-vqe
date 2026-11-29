@@ -6,7 +6,7 @@ UCCSD and the hardware-efficient ansatz (HEA), both optimized with L-BFGS-B
 using parameter-shift gradients. HEA uses several random restarts (it has
 many local minima); we keep the best and also store all restarts.
 
-Run:  python experiments/pes.py [SYSTEM ...]   (~1 h total on a laptop CPU)
+Run:  python experiments/pes.py [SYSTEM ...]   (~75 min total on a laptop CPU)
 Results for each system are merged into results/pes.json.
 """
 import time

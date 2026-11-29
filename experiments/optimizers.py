@@ -5,7 +5,7 @@ equilibrium. Each (system, ansatz, optimizer) is run from 5 random initial
 points. "Evaluations" counts every energy evaluation a quantum computer would
 have to run, including 2 per parameterized gate per gradient.
 
-Run:  python experiments/optimizers.py      (~5 min)
+Run:  python experiments/optimizers.py      (< 1 h)
 """
 import numpy as np
 from common import save_json
