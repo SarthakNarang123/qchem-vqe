@@ -51,3 +51,23 @@ Every system here has **2 active electrons**. With 2 electrons, singles plus dou
 reach every determinant in the sector, so UCCSD reaching the exact active-space energy is
 expected, not impressive. The hardware-efficient ansatz is the informative comparison, and so
 is the frozen-core/active-space error relative to full FCI.
+
+### Runs (2026-11-29)
+- The first `pes.py` run used 4 HEA restarts on every system. LiH-6q took about 6 min per point
+  (48 HEA parameters, about 50k evaluations per L-BFGS-B run), which projected to more than 2 h.
+  I killed it after H2 finished, cut LiH-6q to 2 restarts, and reran only LiH
+  (`pes.py LiH-6q LiH-10q`, 66 min). H2 kept its 4 restarts. The partial LiH-6q lines in
+  `results/pes.log` come from the killed run; `results/pes_lih.log` is the run whose numbers are used.
+- **HEA local minima.** On LiH-6q, the best of 2 restarts reached chemical accuracy at only 7 of
+  21 bond lengths. That made the HEA equilibrium fit (1.64 Å) unreliable, so it is left out of
+  the README. Phase 2 idea: warm-start each bond length from the previous point's parameters.
+- **COBYLA vs L-BFGS-B evaluation counts.** For UCCSD, COBYLA used fewer *evaluations* than
+  L-BFGS-B (97 vs 250 for H2) because each parameter-shift gradient costs 2 × (# Pauli rotations)
+  evaluations: 24 for H2-UCCSD, since one double excitation alone is 8 rotations. Per
+  *iteration*, L-BFGS-B is far ahead (8 vs 71). This is the usual tradeoff on hardware.
+- **Re-optimizing under depolarizing noise barely helps.** The noisy optimum has almost the same
+  parameters as the noiseless one (its exact energy is within 0.02 mHa for p2 ≤ 3e-3).
+  Depolarizing noise mostly shrinks the state toward the maximally mixed state rather than
+  moving the minimum, so mitigation (ZNE) is the lever, not re-optimization.
+- **CNOT counts are naive.** H2-UCCSD is 56 CNOTs: 8 strings × 6 for the double excitation,
+  plus 4 × 2 for the singles. Gate-efficient fermionic-excitation circuits are a phase-2 ablation.
