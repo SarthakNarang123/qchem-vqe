@@ -1,0 +1,9 @@
+# Core (installed globally on the dev machine; pinned here for reproducibility)
+numpy==2.5.1
+scipy==1.18.0
+matplotlib==3.11.2
+pytest==9.2.0
+# Molecular integrals (Hartree-Fock, FCI/CASCI reference energies)
+pyscf==2.15.1
+# Used ONLY in tests, as an independent cross-check of our own fermion-to-qubit mappings
+openfermion==1.8.1
