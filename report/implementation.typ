@@ -77,7 +77,7 @@ code we did not write, or against exact identities:
   [JW / BK vs OpenFermion], [Our Hamiltonian strings equal `jordan_wigner` and `bravyi_kitaev_tree` term for term (H#sub[2]).],
   [CAR], [${a_i, a_j^dagger} = delta_(i j)$, ${a_i, a_j} = 0$ as Pauli sums, for JW, parity, BK on 5 modes.],
   [Sector energies], [Ground energy of our qubit Hamiltonian = PySCF FCI (H#sub[2], H#sub[4]) and CASCI (LiH) to $10^(-8)$ Ha.],
-  [HF energy], [$angle.l bold(b)_"HF" | hat(H) | bold(b)_"HF" angle.r = E_"RHF"$ in all three encodings.],
+  [HF energy], [$chevron.l bold(b)_"HF" | hat(H) | bold(b)_"HF" chevron.r = E_"RHF"$ in all three encodings.],
   [Tapering], [Tapered Hamiltonian and tapered UCCSD circuit reach the exact energy (H#sub[2], LiH-6q).],
   [UCCSD factors], [Product of Pauli rotations $=$ `expm`$(theta (hat(tau) - hat(tau)^dagger))$ for every excitation.],
   [Parameter shift], [Equals central finite differences to $10^(-7)$ for HEA and UCCSD at random $bold(theta)$.],
@@ -98,7 +98,7 @@ So every number in this report traces back to a file, and every file traces back
 == Bugs found during development <sec:bugs>
 
 - *HEA at $bold(theta) = 0$ is not HF.* The first test assumed it was and got $-0.52$ Ha
-  instead of $-1.117$ Ha. The CNOT ladder maps the HF bitstring $|0101 angle.r$ to a
+  instead of $-1.117$ Ha. The CNOT ladder maps the HF bitstring $|0101 chevron.r$ to a
   different basis state. The ansatz was correct and the test was wrong. The docstring now
   states this.
 - *Choosing the LiH active space by orbital index* (MOs 1, 2, 5) relies on the RHF orbital

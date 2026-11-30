@@ -157,6 +157,31 @@ def mapping_figures():
     plt.close(fig)
 
 
+def mapping_bars():
+    """Compact ablation chart for the one-pager: error at p2 = 1e-3 by mapping."""
+    rows = load_json("mapping_ablation.json")
+    mols = ["H2", "LiH-6q"]
+    maps = list(MAP_LABEL)
+    fig, ax = plt.subplots(figsize=(4.6, 2.5))
+    w = 0.2
+    for j, m in enumerate(maps):
+        rs = [next(r for r in rows if r["molecule"] == mol and r["mapping"] == m) for mol in mols]
+        errs = [next(x["error"] for x in r["depolarizing"] if x["p2"] == 1e-3) * 1e3 for r in rs]
+        x = np.arange(len(mols)) + (j - 1.5) * w
+        bars = ax.bar(x, errs, w - 0.03, color=MAP_COLOR[m], label=MAP_LABEL[m])
+        for b, r in zip(bars, rs):
+            ax.text(b.get_x() + b.get_width() / 2, b.get_height() * 1.04, f"{r['peephole']['cnot']}",
+                    ha="center", va="bottom", fontsize=6.5, color=MUTED)
+    ax.set_xticks(np.arange(len(mols)), ["H2 (UCCSD)", "LiH-6q (UCCSD)"])
+    ax.set(ylabel="E − E_exact (mHa)", title="Error at CNOT error 1e-3 by mapping (labels: CNOTs)")
+    ax.title.set_fontsize(8.5)
+    ax.grid(axis="x", visible=False)
+    ax.legend(fontsize=6.5, ncol=2, loc="upper left")
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.15)
+    fig.savefig(FIGURES / "mapping_bars.png")
+    plt.close(fig)
+
+
 def zne_shots_figure():
     d = load_json("noise_phase2.json")["zne_shots"]
     fig, ax = plt.subplots(figsize=(5.2, 3.4))
@@ -180,7 +205,8 @@ def zne_shots_figure():
 
 
 def ansatz_figures():
-    d = load_json("ansatz_ablation.json")
+    from common import RESULTS
+    d = load_json("ansatz_ablation.json") if (RESULTS / "ansatz_ablation.json").exists() else {}
     if "h4" in d:
         rows = d["h4"]
         r = [x["r"] for x in rows]
@@ -212,8 +238,9 @@ def ansatz_figures():
         axes[0].set_ylabel("E − E_exact (mHa)")
         fig.savefig(FIGURES / "hea_depth.png")
         plt.close(fig)
-    if "warm" in d:
-        warm = d["warm"]
+    from common import RESULTS
+    if (RESULTS / "ansatz_warm.json").exists():
+        warm = load_json("ansatz_warm.json")["warm"]
         cold = load_json("pes.json")["LiH-6q"]["rows"]
         fig, ax = plt.subplots(figsize=(5.2, 3.3))
         ax.semilogy([x["r"] for x in cold], [max(x["hea"] - x["cas"], 1e-12) * 1e3 for x in cold], color=C1, ls=":",
@@ -237,6 +264,7 @@ if __name__ == "__main__":
         noise_figures()
     if "phase2" in parts:
         mapping_figures()
+        mapping_bars()
         zne_shots_figure()
         ansatz_figures()
     print("figures written to", FIGURES)

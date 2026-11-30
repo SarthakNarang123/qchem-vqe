@@ -105,11 +105,11 @@ shot noise (the energy standard deviation at 100 shots is about #shot-std-100 mH
 to the energy differences it must resolve). Only #spsa-100-frac% of seeds end within
 chemical accuracy.
 
-*Depolarizing noise beyond $p_2 approx 10^(-3)$.* Even with Richardson extrapolation, the
-LiH-6q UCCSD circuit (#lih-jw-cnot-opt CNOTs after the peephole pass) cannot be brought
-within chemical accuracy at $p_2 = 10^(-3)$. Folding to $lambda = 5$ means more than a
-thousand noisy CNOTs, and $E(lambda)$ is then far from polynomial. Mitigation cannot replace
-shorter circuits.
+*Depolarizing noise beyond $p_2 approx 10^(-3)$.* Even with Richardson extrapolation (and exact
+expectation values), the LiH-6q UCCSD circuit (#lih-jw-cnot-naive CNOTs, naive compilation) is
+left #lih-rich-1e3 mHa off at $p_2 = 10^(-3)$, down from #lih-err-1e3 mHa. Folding to
+$lambda = 5$ means 1400 noisy CNOTs, and $E(lambda)$ is then far from polynomial. Mitigation
+cannot replace shorter circuits.
 
 *Peephole compilation is weak.* It removes about half the single-qubit gates but only
 #peep-cnot-saving-lih% of CNOTs on LiH-6q (JW). Most CNOT ladders of consecutive Pauli

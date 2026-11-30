@@ -81,8 +81,12 @@ def hea_warm():
 
 
 if __name__ == "__main__":
+    # h4 and depth go to ansatz_ablation.json; warm goes to its own file so that
+    # two parts can run in parallel processes without overwriting each other.
     parts = sys.argv[1:] or ["h4", "depth", "warm"]
-    out = load_json("ansatz_ablation.json") if (RESULTS / "ansatz_ablation.json").exists() else {}
     for part in parts:
-        out[part] = {"h4": h4_pes, "depth": hea_depth, "warm": hea_warm}[part]()
-        save_json("ansatz_ablation.json", out)
+        result = {"h4": h4_pes, "depth": hea_depth, "warm": hea_warm}[part]()
+        name = "ansatz_warm.json" if part == "warm" else "ansatz_ablation.json"
+        out = load_json(name) if (RESULTS / name).exists() else {}  # re-read just before writing
+        out[part] = result
+        save_json(name, out)
