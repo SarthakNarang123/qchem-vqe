@@ -1,2 +1,22 @@
 h4 0.6 {'hf': 30.629, 'doubles-first': 0.006, 'singles-first': 0.006}
 h4 0.8 {'hf': 46.174, 'doubles-first': 0.015, 'singles-first': 0.014}
+h4 1.0 {'hf': 67.842, 'doubles-first': 0.085, 'singles-first': 0.08}
+h4 1.2 {'hf': 98.741, 'doubles-first': 0.335, 'singles-first': 0.317}
+h4 1.4 {'hf': 141.28, 'doubles-first': 0.949, 'singles-first': 0.908}
+h4 1.6 {'hf': 195.357, 'doubles-first': 2.03, 'singles-first': 1.97}
+h4 1.8 {'hf': 257.563, 'doubles-first': 3.252, 'singles-first': 3.338}
+h4 2.0 {'hf': 322.164, 'doubles-first': 3.544, 'singles-first': 4.561}
+h4 2.2 {'hf': 383.567, 'doubles-first': 2.291, 'singles-first': 3.065}
+h4 2.4 {'hf': 438.193, 'doubles-first': 1.104, 'singles-first': 1.779}
+h4 2.6 {'hf': 484.649, 'doubles-first': 0.491, 'singles-first': 1.028}
+wrote results\ansatz_ablation.json
+depth H2 1 0 0.000 mHa
+depth H2 1 1 0.000 mHa
+depth H2 1 2 612.690 mHa
+depth H2 1 3 0.000 mHa
+depth H2 1 4 612.690 mHa
+depth H2 2 0 0.000 mHa
+depth H2 2 1 0.000 mHa
+depth H2 2 2 0.000 mHa
+depth H2 2 3 0.000 mHa
+depth H2 2 4 0.000 mHa
