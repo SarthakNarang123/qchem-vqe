@@ -84,6 +84,17 @@
   ]
 ]
 
+#core-math(
+  widths: (1.2fr, 0.9fr, 1.2fr, 1.1fr),
+  ($ hat(H) = sum_k c_k P_k, quad P_k in {I, X, Y, Z}^(times.o N) $,
+   [qubit Hamiltonian, weighted Pauli sum (`hamiltonian.py`)]),
+  ($ X^(bold(a)) Z^(bold(b)) -> X^(A bold(a)) Z^(A^(-T) bold(b)) $,
+   [JW / parity / BK as one binary encoding $bold(q) = A bold(n)$ (`encodings.py`)]),
+  ($ (partial E) / (partial theta_k) = sum_g c_g (E(phi_g + pi/2) - E(phi_g - pi/2)) / 2 $,
+   [exact parameter-shift gradient (`vqe.py`)]),
+  ($ E(0) approx 15/8 E(1) - 5/4 E(3) + 3/8 E(5) $,
+   [Richardson ZNE over folding scales λ = 1, 3, 5 (`noise.py`)]),
+)
 #v(-2pt)
 #demonstrates[deriving quantum-chemistry and quantum-computing methods down to working code,
 validating them against independent libraries, and measuring honestly (with error bars and
