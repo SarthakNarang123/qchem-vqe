@@ -100,3 +100,24 @@ symbol modifier"); use `chevron.l` / `chevron.r`.
   but JW is cheapest on LiH-6q and BK the most expensive (38 groups).
 - ZNE variance amplification measured at 1.65× (linear) and 2.59-2.81× (Richardson), above the
   equal-variance theory values (1.58×, 2.28×), most likely because folded circuits are more mixed.
+- The H4 + depth process was stopped once H4 was saved, and the depth ablation ran in a
+  separate process (`ansatz_depth.json`, `ansatz_depth.log`) to use both allowed threads. The
+  few `depth` lines at the end of `results/ansatz_ablation.log` come from the stopped process
+  and are not used.
+- **Warm start** (LiH-6q HEA): smooth error curve, 9/20 within 1.6 mHa (cold: 7/20), median
+  1.61 vs 3.64 mHa. It stays in one basin, which peaks at 9.2 mHa at 2.8 Å. A modest
+  improvement, not a fix.
+- **HEA depth** on LiH-6q: at L=1 every start ends at the same ~19 mHa (an expressibility
+  limit); L=3 gives 2/5 starts within chemical accuracy and L=4 gives 4/5. Over-parameterization
+  helps the optimizer.
+- **H4**: UCCSD gets 7/11 geometries within 1.6 mHa (worst 3.54 mHa, from 1.6 Å onward), and
+  the two orderings differ by up to 1.02 mHa.
+
+### Report toolchain
+- `report/make_numbers.py` writes `report/numbers.typ`, so every number in the report and the
+  one-pager is a variable computed from `results/*.json`. `report/compile.py` compiles both
+  with the shared `_tools` Typst and prints full diagnostics. (The plain `TypstError` message
+  omits the source location.)
+- Template feedback for `_templates/report.typ` (not changed, as required): `result-table` has
+  no font-size option, so wide tables wrap at 11 pt. I wrapped each one locally in
+  `set text(9pt)`. A `size:` argument on `result-table` would make this uniform across repos.

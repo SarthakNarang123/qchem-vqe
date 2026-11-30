@@ -1,34 +1,44 @@
-# STATUS: qchem-vqe (end of phase 1, 2026-11-29)
+# STATUS: qchem-vqe (end of phase 2, 2026-11-30)
+
+## Deliverables
+- Technical report: `report/qchem-vqe-report.pdf` (29 pages). Typst source is `report/*.typ`;
+  every number comes from `report/numbers.typ`, which `report/make_numbers.py` generates from
+  `results/*.json`.
+- One-pager: `onepager/qchem-vqe-onepager.pdf` (source `onepager/onepager.typ`, same numbers file).
+- Rebuild both: `python report/make_numbers.py`, then `..\_tools\.venv\Scripts\python report\compile.py`.
 
 ## What works
-- `src/qvqe/`: Pauli algebra; fermion operators and molecular Hamiltonians; JW / parity / BK as
-  binary encodings; parity tapering; sector-restricted exact diagonalization; a statevector
-  simulator built on Pauli rotations; HEA and UCCSD ansätze; parameter-shift gradients;
-  COBYLA / L-BFGS-B / SPSA; QWC-grouped shot sampling; native compilation; a density-matrix
-  simulator with depolarizing noise; ZNE.
-- 28 pytest tests pass (`python -m pytest`, ~20 s). They include cross-checks against
-  OpenFermion and PySCF.
+- `src/qvqe/`: Pauli algebra; fermion operators and molecular Hamiltonians (H₂, LiH, linear H₄);
+  JW / parity / BK as binary encodings; parity tapering of Hamiltonians *and* circuits;
+  sector-restricted exact diagonalization; a statevector simulator; HEA and UCCSD (selectable
+  excitation ordering); parameter-shift gradients; COBYLA / L-BFGS-B / SPSA; QWC-grouped shot
+  sampling from statevectors and density matrices; native compilation with a peephole pass;
+  a depolarizing density-matrix simulator; ZNE.
+- 33 pytest tests pass (~1 min), including cross-checks against OpenFermion and PySCF.
 
-## Headline results (all simulated; tables in `results/summary.md`)
-- UCCSD-VQE matches the exact active-space energy along the whole curve. Max error:
-  H2 2.7e-15 Ha, LiH-6q 5.8e-10 Ha, LiH-10q 3.3e-10 Ha (`results/pes.json`). This is expected
-  with 2 active electrons.
-- HEA-VQE reaches chemical accuracy at 24/25 H2 points and 7/21 LiH-6q points (`results/pes.json`).
-- The LiH active space costs up to 2.61 mHa against full FCI at 6 qubits and 0.59 mHa at 10 qubits.
-- Equilibrium R (FCI / UCCSD / HF): H2 0.735 / 0.735 / 0.712 Å; LiH-10q 1.546 / 1.546 / 1.510 Å.
-- Depolarizing noise: H2-UCCSD (56 CNOTs) has a 4.6 mHa error at p2 = 1e-4. Richardson ZNE gets
-  it back to chemical accuracy up to p2 = 1e-3 (exact expectation values) (`results/noise.json`).
-- Shots needed for a 1.6 mHa standard deviation: about 1.5e5 for H2 and about 3e5 for LiH-6q.
-- Optimizers: `results/optimizers.json`; figure `results/figures/optimizer_convergence.png`.
+## Headline results (all simulated)
+- UCCSD is exact (≤ 5.8e-10 Ha) on the H₂ and LiH curves, which is expected with 2 electrons.
+  On H₄ (4 electrons) it gets 7/11 spacings within 1.6 mHa, with a worst error of 3.54 mHa.
+  Excitation ordering changes it by up to 1.02 mHa (`results/ansatz_ablation.json`).
+- HEA within chemical accuracy: H₂ 24/25; LiH-6q 7/20 with cold starts and 9/20 warm-started
+  (`results/pes.json`, `results/ansatz_warm.json`). On LiH-6q, depth L=4 reaches chemical
+  accuracy in 4/5 starts and L=1 in 0/5, an expressibility limit (`results/ansatz_depth.json`).
+- Mapping ablation (`results/mapping_ablation.json`): under depolarizing noise the error tracks
+  the CNOT count. Tapered parity is best: H₂ goes from 52 to 10 CNOTs with 4.2× less error at
+  p2 = 1e-3. BK is worst on LiH-6q. Shot efficiency is not monotone across molecules.
+- ZNE with shots (`results/noise_phase2.json`): bias 40.7 → 0.17 mHa, spread ×2.68
+  (Richardson) and ×1.68 (linear). SPSA under shots reaches chemical accuracy in 20/20 seeds
+  at ≥ 1000 shots per group and 3/20 at 100.
 
-## Left for phase 2
-- Ablations: mapping (JW vs BK vs tapered parity: Pauli weight, CNOT count, noise sensitivity),
-  HEA depth, UCCSD excitation ordering, warm-started PES scans, more seeds with confidence intervals.
-- A gate-efficient excitation compilation (fewer CNOTs), then a rerun of the noise study.
-- ZNE combined with shot noise (variance amplification); readout error.
-- Possibly a molecule with more than 2 active electrons (e.g. LiH (4e, 4o) or BeH2), where UCCSD
-  is no longer exact.
-- Technical report (`report/`) and one-pager (`onepager/`).
+## Fixed in phase 2
+- The LiH grids contained 2.2 Å twice, so the phase-1 "7/21" is really 7/20. Grids now use
+  `np.unique`, and the analysis deduplicates. See `docs/notes.md`.
+
+## Possible phase 3 / future work
+- Excitation-specific CNOT-efficient circuits, then a rerun of the noise studies.
+- ADAPT-VQE on H₄ and larger active spaces.
+- Readout error and a calibrated device noise model.
+- Website content.
 
 ## Repo
 https://github.com/SarthakNarang123/qchem-vqe
