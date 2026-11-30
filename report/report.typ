@@ -83,7 +83,7 @@ No quantum hardware was used. "Measured" here means measured on the simulator.
 This section collects what did *not* work and why, since these are the most informative
 results.
 
-*UCCSD on stretched H#sub[4].* At $R >= 1.4$ Å the four electrons become strongly
+*UCCSD on stretched H#sub[4].* From $R = #h4-first-fail$ Å onward the four electrons become strongly
 correlated. The exact wavefunction then has large weights on determinants that are triple and
 quadruple excitations from HF. Trotterized UCCSD can only reach these through products of
 doubles, and the single-reference starting point is qualitatively wrong. The error grows to
@@ -92,9 +92,10 @@ geometry, which confirms that the Trotterized ansatz is a different function of
 $bold(theta)$ for each ordering @ref-grimsley. Adaptive ansätze such as ADAPT-VQE
 @ref-grimsley-adapt address exactly this.
 
-*HEA local minima.* Every HEA failure on LiH-6q is an optimization failure, not an
-expressibility one. Some random starts at the *same* depth reach chemical accuracy, so the
-ansatz contains good states. With 48 parameters and no symmetry constraints, the landscape
+*HEA local minima.* At the depth used for the curves ($L = 3$), the HEA failures on LiH-6q
+are optimization failures, not expressibility ones. Some random starts at the *same* depth
+reach chemical accuracy, so the ansatz contains good states. Only at $L = 1$ is expressibility
+the limit (@tab:depth). With 48 parameters and no symmetry constraints, the landscape
 has many minima. L-BFGS-B converges quickly into whichever one is nearest. COBYLA and SPSA,
 within their evaluation budgets, did worse. Warm-starting along the curve (@sec:warm) helps
 because the good minimum moves continuously with $R$. It is not a cure: if the warm start

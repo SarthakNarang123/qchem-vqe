@@ -101,7 +101,7 @@ Three patterns stand out (@tab:opt, @fig:opt):
 == Mapping ablation <sec:mapping>
 
 We compared Jordan-Wigner, parity, Bravyi-Kitaev and tapered parity on all four molecules. In
-the noiseless limit all four give the same VQE energy (to $10^(-12)$ Ha, @tab:map-noise), as
+the noiseless limit all four give the same VQE energy (largest error #map-vqe-max Ha), as
 they must, since the spectra are identical. What changes is the *cost*.
 
 #figure(map-table, caption: [Hamiltonian and UCCSD-circuit cost by mapping (simulated
@@ -228,7 +228,15 @@ ansatz depends on the ordering exactly where correlation is strong.
   caption: [HEA error vs number of layers, 5 random starts each (L-BFGS-B, at most 300
   iterations; simulated). Bars mark the median.]) <fig:depth>
 
-#figure(depth-table, caption: [HEA depth ablation (simulated).]) <tab:depth>
+#figure(depth-table, caption: [HEA depth ablation (simulated; 5 random starts, L-BFGS-B, at most 300 iterations).]) <tab:depth>
+
+H#sub[2] needs only one layer. On LiH-6q, depth separates two failure modes (@tab:depth). At
+$L = 1$ all five starts end at the same error of about 19 mHa. That is an *expressibility*
+limit: the ansatz contains no better state. At $L = 2$-$3$ the starts spread out and some
+come close, so the circuit is expressive enough but the optimizer often stops in a local
+minimum. At $L = 4$ (60 parameters), 4 of 5 starts reach chemical accuracy. More layers add
+redundant directions that let the optimizer escape poor minima. This is the usual
+over-parameterization effect, paid for in CNOTs ($L(N - 1)$) and therefore in noise.
 
 === Warm-starting the HEA along the curve <sec:warm>
 

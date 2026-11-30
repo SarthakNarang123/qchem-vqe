@@ -45,10 +45,13 @@ def sci(x, digits=1):
     return f"${m} times 10^({int(e)})$".replace("-", "−")
 
 
-def table(name, columns, header, rows, align="right"):
+def table(name, columns, header, rows, left=1):
+    """A result-table set in 9 pt; the first ``left`` columns are left-aligned."""
     hdr = ", ".join(f"[{h}]" for h in header)
     body = "".join("  " + ", ".join(f"[{c}]" for c in r) + ",\n" for r in rows)
-    out.append(f"#let {name} = result-table(columns: {columns}, align: {align},\n  header: ({hdr}),\n{body})")
+    align = "(" + ", ".join(["left"] * left + ["right"] * (columns - left)) + ",)"
+    out.append(f"#let {name} = {{ set text(9pt); result-table(columns: {columns}, align: {align},\n"
+               f"  header: ({hdr}),\n{body}) }}")
 
 
 # ------------------------------------------------------------------ tests
@@ -72,8 +75,8 @@ for name, d in pes.items():
                  f"{sum(x['hea'] - x['cas'] < CHEM for x in P)}/{len(P)}" if "hea" in P[0] else "—",
                  num(max(x["cas"] - x["fci"] for x in P) * 1e3, ".2f"),
                  f"{num(min(hf_err), '.1f')}–{num(max(hf_err), '.1f')}"])
-table("pes-table", 9, ["System", "Qubits", "Terms", "UCCSD params", "Points", "max abs(UCCSD − exact) (Ha)",
-                       "HEA within 1.6 mHa", "max active − FCI (mHa)", "HF error (mHa)"], rows)
+table("pes-table", 9, ["System", "Qubits", "Terms", "UCCSD params", "Points", "max UCCSD error (Ha)",
+                       "HEA < 1.6 mHa", "active − FCI max (mHa)", "HF error (mHa)"], rows)
 eqrows = []
 for name, d in pes.items():
     eq = d["equilibrium"]
@@ -109,8 +112,8 @@ for (s, a, m), v in g.items():
     e = np.array([x["error"] for x in v]) * 1e3
     orows.append([s, a, v[0]["n_params"], mname[m], f"{(e < 1.6).sum()}/{len(v)}", sci(np.median(e)),
                   sci(e.max()), int(np.median([x["n_evals"] for x in v])), int(np.median([x["n_iters"] for x in v]))])
-table("opt-table", 9, ["System", "Ansatz", "Params", "Optimizer", "within 1.6 mHa", "median err (mHa)", "worst (mHa)",
-                       "median evals", "median iters"], orows)
+table("opt-table", 9, ["System", "Ansatz", "Params", "Optimizer", "< 1.6 mHa", "median err (mHa)", "worst (mHa)",
+                       "median evals", "median iters"], orows, left=2)
 
 # ------------------------------------------------------------------ phase-1 noise
 noise = load("noise.json")
@@ -152,11 +155,11 @@ let("reopt-max-shift", num(max(r["reopt_exact"] for r in noise["depolarizing"]["
 
 # ------------------------------------------------------------------ mapping ablation
 mp = load("mapping_ablation.json")
-ML = {"jw": "JW", "parity": "parity", "bk": "BK", "parity-tapered": "parity (tapered)"}
-table("map-table", 9, ["Molecule", "Mapping", "Qubits", "Terms", "mean / max weight", "QWC groups", "rotation weight",
-                       "CNOTs naive", "CNOTs peephole"],
+ML = {"jw": "JW", "parity": "parity", "bk": "BK", "parity-tapered": "tapered"}
+table("map-table", 9, ["Molecule", "Mapping", "Qubits", "Terms", "weight mean / max", "QWC groups", "rot. weight",
+                       "CNOT naive", "CNOT peephole"],
       [[r["molecule"], ML[r["mapping"]], r["n_qubits"], r["n_terms"], f"{num(r['mean_weight'], '.2f')} / {r['max_weight']}",
-        r["qwc_groups"], num(r["mean_rotation_weight"], ".2f"), r["naive"]["cnot"], r["peephole"]["cnot"]] for r in mp])
+        r["qwc_groups"], num(r["mean_rotation_weight"], ".2f"), r["naive"]["cnot"], r["peephole"]["cnot"]] for r in mp], left=2)
 nrows = []
 for r in mp:
     if "depolarizing" not in r:
@@ -165,9 +168,10 @@ for r in mp:
     s = r["shots_1000"]
     nrows.append([r["molecule"], ML[r["mapping"]], r["peephole"]["cnot"], num(d[1e-4] * 1e3, ".2f"), num(d[1e-3] * 1e3, ".1f"),
                   s["total_shots"], f"{num(s['std'] * 1e3, '.2f')} [{num(s['std_ci95'][0] * 1e3, '.2f')}, {num(s['std_ci95'][1] * 1e3, '.2f')}]",
-                  num(s["std"] * 1e3 * np.sqrt(s["total_shots"]), ".0f"), sci(r["vqe_error"])])
-table("map-noise-table", 9, ["Molecule", "Mapping", "CNOTs", "err @ $p_2 = 10^(-4)$", "err @ $10^(-3)$",
-                             "total shots", "std (mHa) [95% CI]", "$sigma sqrt(T)$", "noiseless VQE err (Ha)"], nrows)
+                  num(s["std"] * 1e3 * np.sqrt(s["total_shots"]), ".0f")])
+table("map-noise-table", 8, ["Molecule", "Mapping", "CNOTs", "err, $p_2 = 10^(-4)$", "err, $p_2 = 10^(-3)$",
+                             "total shots", "std [95% CI]", "$sigma sqrt(T)$"], nrows, left=2)
+let("map-vqe-max", sci(max(abs(r["vqe_error"]) for r in mp if "vqe_error" in r)))
 eff = lambda mol, m: (lambda s: s["std"] * 1e3 * np.sqrt(s["total_shots"]))(next(r for r in mp if r["molecule"] == mol and r["mapping"] == m)["shots_1000"])
 let("h2-shot-ratio", num((eff("H2", "jw") / eff("H2", "parity")) ** 2, ".1f"))
 let("lih-shot-ratio-bk", num((eff("LiH-6q", "bk") / eff("LiH-6q", "jw")) ** 2, ".1f"))

@@ -1,4 +1,4 @@
-"""Compile report/report.typ and onepager/onepager.typ with Typst (run with the shared
+r"""Compile report/report.typ and onepager/onepager.typ with Typst (run with the shared
 _tools venv python). Prints full diagnostics on failure. Usage, from the repo root:
     ..\_tools\.venv\Scripts\python report\compile.py [report|onepager]
 """
