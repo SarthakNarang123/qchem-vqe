@@ -236,6 +236,11 @@ ansatz depends on the ordering exactly where correlation is strong.
   caption: [LiH-6q HEA ($L = 3$): warm-started scan vs the phase-1 independent cold starts
   (simulated).]) <fig:warm>
 
-The phase-1 scan used independent random starts at every geometry and reached chemical
-accuracy at #hea-lih-ok points (median error #cold-median mHa). Starting each geometry from its
-neighbour's optimum gives #warm-ok (median #warm-median mHa, worst #warm-worst mHa).
+The phase-1 scan used independent random starts at every geometry. It reached chemical
+accuracy at #hea-lih-ok points, with median error #cold-median mHa and a jagged curve whose
+worst point is #cold-worst mHa (@fig:warm). Starting each geometry from its neighbour's optimum
+(walking outward from 1.6 Å) gives #warm-ok, with median #warm-median mHa. The error curve is
+now *smooth*, so the scan stays in one basin. That basin is good near equilibrium but degrades
+when stretched, peaking at #warm-worst mHa at #warm-worst-r Å before recovering toward the
+dissociation limit. Warm-starting therefore removes the random jumps between minima but cannot
+escape a basin that is suboptimal at other geometries. It is a cheap improvement, not a fix.

@@ -71,3 +71,32 @@ is the frozen-core/active-space error relative to full FCI.
   moving the minimum, so mitigation (ZNE) is the lever, not re-optimization.
 - **CNOT counts are naive.** H2-UCCSD is 56 CNOTs: 8 strings × 6 for the double excitation,
   plus 4 × 2 for the singles. Gate-efficient fermionic-excitation circuits are a phase-2 ablation.
+
+## Phase 2 (2026-11-29 / 30)
+
+### Bug: duplicated bond length in the LiH grids
+`np.arange(0.9, 2.2, 0.1)` returns 2.2000000000000006 as its last element, which rounds to 2.2,
+and the second segment also starts at 2.2. So both phase-1 LiH curves contained 2.2 Å twice
+(21 rows, 20 unique). The duplicate runs are identical (same seed) and do not affect the curves
+or the equilibrium fits. But they did inflate counts: the phase-1 README said HEA reached
+chemical accuracy at "7/21" LiH-6q points; the correct count is **7/20**. Fixed by wrapping the
+grids in `np.unique` and by deduplicating in all analysis code (`common.dedupe`), so the
+already-computed results did not need a rerun.
+
+### Bug: two processes writing one JSON file
+`ansatz_ablation.py warm` and `ansatz_ablation.py h4 depth` ran in parallel and would each have
+overwritten `ansatz_ablation.json` with only its own parts. Caught before either finished: the
+warm run was restarted, now writing to `ansatz_warm.json`. Each part also re-reads the file
+right before writing.
+
+### Typst
+`angle.l` / `angle.r` are deprecated in the installed Typst version (they error as "unknown
+symbol modifier"); use `chevron.l` / `chevron.r`.
+
+### Findings worth remembering
+- Peephole cancellation removes about half the 1q gates but only 5-10% of CNOTs. Consecutive
+  Pauli strings rarely have identical ladders. Real savings need excitation-specific circuits.
+- Shot cost by mapping is not monotone: parity/BK are cheaper than JW on H2 (2 vs 5 groups),
+  but JW is cheapest on LiH-6q and BK the most expensive (38 groups).
+- ZNE variance amplification measured at 1.65× (linear) and 2.59-2.81× (Richardson), above the
+  equal-variance theory values (1.58×, 2.28×), most likely because folded circuits are more mixed.

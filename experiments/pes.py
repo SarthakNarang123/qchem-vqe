@@ -22,8 +22,8 @@ from qvqe.vqe import run_vqe
 SYSTEMS = {
     # name: (builder, bond lengths in Angstrom, HEA layers or None)
     "H2": (h2, np.round(np.concatenate([np.arange(0.30, 1.0, 0.05), np.arange(1.0, 3.01, 0.2)]), 3), 2),
-    "LiH-6q": (lambda r: lih(r, "sigma"), np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3), 3),
-    "LiH-10q": (lambda r: lih(r, "full-valence"), np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3), None),
+    "LiH-6q": (lambda r: lih(r, "sigma"), np.unique(np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3)), 3),
+    "LiH-10q": (lambda r: lih(r, "full-valence"), np.unique(np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3)), None),
 }
 # Random restarts for the HEA. LiH-6q has 48 HEA parameters and each restart
 # costs ~1-2 min there, so it gets fewer restarts than H2.

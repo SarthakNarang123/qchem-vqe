@@ -6,7 +6,7 @@ Every number here is computed from results/*.json (no hand-typed values).
 import collections
 
 import numpy as np
-from common import CHEM_ACC, RESULTS, load_json
+from common import CHEM_ACC, RESULTS, dedupe, load_json
 
 lines = []
 w = lines.append
@@ -17,7 +17,7 @@ w("| system | qubits | Pauli terms | UCCSD params | max abs(UCCSD − exact) (Ha
   "max (exact active − FCI) (mHa) | R_eq FCI (Å) | R_eq UCCSD (Å) | R_eq HF (Å) |")
 w("|---|---|---|---|---|---|---|---|---|---|")
 for name, d in pes.items():
-    R = d["rows"]
+    R = dedupe(d["rows"])
     eq = d["equilibrium"]
     u = max(abs(x["uccsd"] - x["cas"]) for x in R)
     hea = f"{sum(x['hea'] - x['cas'] < CHEM_ACC for x in R)}/{len(R)}" if "hea" in R[0] else "not run"

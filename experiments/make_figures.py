@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from common import CHEM_ACC, FIGURES, load_json
+from common import CHEM_ACC, FIGURES, dedupe, load_json
 
 # Fixed categorical order (never cycled); reference lines in neutral ink.
 C1, C2, C3, C4 = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
@@ -32,7 +32,7 @@ def chem_acc_band(ax):
 def pes_figures():
     data = load_json("pes.json")
     for name, d in data.items():
-        rows = d["rows"]
+        rows = dedupe(d["rows"])
         r = np.array([x["r"] for x in rows])
         ref = np.array([x["cas"] for x in rows])
         fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.4))
@@ -207,6 +207,8 @@ def zne_shots_figure():
 def ansatz_figures():
     from common import RESULTS
     d = load_json("ansatz_ablation.json") if (RESULTS / "ansatz_ablation.json").exists() else {}
+    if (RESULTS / "ansatz_depth.json").exists():  # depth ablation was run as a separate process
+        d.update(load_json("ansatz_depth.json"))
     if "h4" in d:
         rows = d["h4"]
         r = [x["r"] for x in rows]
@@ -240,8 +242,8 @@ def ansatz_figures():
         plt.close(fig)
     from common import RESULTS
     if (RESULTS / "ansatz_warm.json").exists():
-        warm = load_json("ansatz_warm.json")["warm"]
-        cold = load_json("pes.json")["LiH-6q"]["rows"]
+        warm = dedupe(load_json("ansatz_warm.json")["warm"])
+        cold = dedupe(load_json("pes.json")["LiH-6q"]["rows"])
         fig, ax = plt.subplots(figsize=(5.2, 3.3))
         ax.semilogy([x["r"] for x in cold], [max(x["hea"] - x["cas"], 1e-12) * 1e3 for x in cold], color=C1, ls=":",
                     marker="^", ms=4, label="cold restarts (best of 2), phase 1")

@@ -21,6 +21,16 @@ def load(name):
     return json.loads(p.read_text()) if p.exists() else None
 
 
+def dedupe(rows, key="r"):
+    """Unique bond lengths only (see experiments/common.py: dedupe)."""
+    seen, out = set(), []
+    for x in rows:
+        if x[key] not in seen:
+            seen.add(x[key])
+            out.append(x)
+    return out
+
+
 def let(name, value):
     out.append(f"#let {name} = [{value}]")
 
@@ -51,6 +61,8 @@ let("n-tests", re.search(r"(\d+) tests? collected", collected).group(1))
 
 # ------------------------------------------------------------------ PES
 pes = load("pes.json")
+for _d in pes.values():
+    _d["rows"] = dedupe(_d["rows"])
 rows = []
 for name, d in pes.items():
     P, eq = d["rows"], d["equilibrium"]
@@ -202,6 +214,7 @@ let("spsa-100-frac", num(100 * sp[0]["frac_chem_acc"], ".0f"))
 
 # ------------------------------------------------------------------ ansatz ablations
 ab = load("ansatz_ablation.json") or {}
+ab.update(load("ansatz_depth.json") or {})  # depth ablation was run as a separate process
 if "h4" in ab:
     h4 = ab["h4"]
     err_d = [(x["doubles-first"] - x["fci"]) * 1e3 for x in h4]
@@ -223,11 +236,15 @@ if "depth" in ab:
     table("depth-table", 6, ["System", "Layers", "Params", "median err (mHa)", "best (mHa)", "starts within 1.6 mHa"],
           [[s, L, n, sci(np.median(e)), sci(min(e)), f"{sum(v < 1.6 for v in e)}/{len(e)}"] for (s, L, n), e in dd.items()])
 warm = (load("ansatz_warm.json") or {}).get("warm")
+warm = dedupe(warm) if warm else warm
 if warm:
     let("warm-ok", f"{sum(x['hea'] - x['cas'] < CHEM for x in warm)}/{len(warm)}")
     let("warm-median", num(np.median([(x["hea"] - x["cas"]) * 1e3 for x in warm]), ".2f"))
     let("cold-median", num(np.median([(x["hea"] - x["cas"]) * 1e3 for x in lir]), ".2f"))
     let("warm-worst", num(max((x["hea"] - x["cas"]) * 1e3 for x in warm), ".1f"))
+    let("cold-worst", num(max((x["hea"] - x["cas"]) * 1e3 for x in lir), ".1f"))
+    wmax = max(warm, key=lambda x: x["hea"] - x["cas"])
+    let("warm-worst-r", num(wmax["r"], ".1f"))
 
 # Placeholders for experiments that have not finished, so the report still compiles.
 # The final report is only built once none of these remain (make_numbers prints them).

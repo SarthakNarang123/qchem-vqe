@@ -165,7 +165,9 @@ cd experiments
 ..\.venv\Scripts\python noise_study.py               # shots, depolarizing, ZNE (< 1 h)
 ..\.venv\Scripts\python mapping_ablation.py          # mapping ablation (~15 min)
 ..\.venv\Scripts\python noise_phase2.py              # ZNE + shots, SPSA 20 seeds
-..\.venv\Scripts\python ansatz_ablation.py           # H4 orderings, HEA depth, warm start
+..\.venv\Scripts\python ansatz_ablation.py h4        # H4 orderings (~2 h)
+..\.venv\Scripts\python ansatz_ablation.py warm      # HEA warm start (~1 h)
+..\.venv\Scripts\python -c "import ansatz_ablation as a, common; common.save_json('ansatz_depth.json', {'depth': a.hea_depth()})"
 ..\.venv\Scripts\python make_figures.py
 ..\.venv\Scripts\python summary.py
 cd ..

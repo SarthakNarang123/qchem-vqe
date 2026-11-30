@@ -56,7 +56,7 @@ def hea_depth():
 
 
 def hea_warm():
-    radii = np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3)
+    radii = np.unique(np.round(np.concatenate([np.arange(0.9, 2.2, 0.1), np.arange(2.2, 4.01, 0.3)]), 3))
     start = int(np.argmin(abs(radii - 1.6)))
     order = list(range(start, len(radii))) + list(range(start - 1, -1, -1))
     res = {}

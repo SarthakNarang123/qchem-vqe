@@ -3,7 +3,7 @@
 | system | qubits | Pauli terms | UCCSD params | max abs(UCCSD − exact) (Ha) | HEA points within 1.6 mHa | max (exact active − FCI) (mHa) | R_eq FCI (Å) | R_eq UCCSD (Å) | R_eq HF (Å) |
 |---|---|---|---|---|---|---|---|---|---|
 | H2 | 4 | 15 | 3 | 2.7e-15 | 24/25 | 0.00 | 0.735 | 0.735 | 0.712 |
-| LiH-6q | 6 | 118 | 8 | 5.8e-10 | 7/21 | 2.61 | 1.546 | 1.552 | 1.510 |
+| LiH-6q | 6 | 118 | 8 | 5.8e-10 | 7/20 | 2.61 | 1.546 | 1.552 | 1.510 |
 | LiH-10q | 10 | 276 | 24 | 3.3e-10 | not run | 0.59 | 1.546 | 1.546 | 1.510 |
 
 R_eq: cubic fit to the 5 grid points nearest the minimum (grid spacing 0.05 Å for H2, 0.1 Å for LiH).

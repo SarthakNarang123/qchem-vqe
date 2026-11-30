@@ -4,8 +4,8 @@
 #let pes-table = result-table(columns: 9, align: right,
   header: ([System], [Qubits], [Terms], [UCCSD params], [Points], [max abs(UCCSD − exact) (Ha)], [HEA within 1.6 mHa], [max active − FCI (mHa)], [HF error (mHa)]),
   [H2], [4], [15], [3], [25], [$2.7 times 10^(−15)$], [24/25], [0.00], [8.0–277.6],
-  [LiH-6q], [6], [118], [8], [21], [$5.8 times 10^(−10)$], [7/21], [2.61], [16.8–159.3],
-  [LiH-10q], [10], [276], [24], [21], [$3.3 times 10^(−10)$], [—], [0.59], [16.8–159.3],
+  [LiH-6q], [6], [118], [8], [20], [$5.8 times 10^(−10)$], [7/20], [2.61], [16.8–159.3],
+  [LiH-10q], [10], [276], [24], [20], [$3.3 times 10^(−10)$], [—], [0.59], [16.8–159.3],
 )
 #let eq-table = result-table(columns: 7, align: right,
   header: ([System], [FCI], [exact (active)], [UCCSD-VQE], [HEA-VQE], [HF], [HF − FCI at min (mHa)]),
@@ -15,7 +15,7 @@
 )
 #let uccsd-max-err-all = [$5.8 times 10^(−10)$]
 #let hea-h2-ok = [24/25]
-#let hea-lih-ok = [7/21]
+#let hea-lih-ok = [7/20]
 #let h2-hf-err-eq = [19.8]
 #let h2-hf-err-max = [278]
 #let h2-rmax = [3.0]
@@ -157,15 +157,17 @@
   [10000], [0.04], [0.03–0.06], [20/20], [20],
 )
 #let spsa-100-frac = [15]
+#let warm-ok = [9/20]
+#let warm-median = [1.61]
+#let cold-median = [3.64]
+#let warm-worst = [9.2]
+#let cold-worst = [27.6]
+#let warm-worst-r = [2.8]
 #let h4-worst = [PENDING]
 #let h4-ok = [PENDING]
 #let h4-order-gap = [PENDING]
 #let h4-first-fail = [PENDING]
 #let h4-eq-err = [PENDING]
-#let warm-ok = [PENDING]
-#let warm-median = [PENDING]
-#let cold-median = [PENDING]
-#let warm-worst = [PENDING]
 #let h4-table = [PENDING]
 #let depth-table = [PENDING]
 #let full-tables = [
