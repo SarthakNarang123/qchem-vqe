@@ -56,16 +56,16 @@
   #op-section("Measured (simulated)")[
     #measured(columns: (1fr, auto), align: (left, right),
       header: ("Result", "Value"),
-      [UCCSD max error vs exact, H#sub[2] + LiH curves], [#uccsd-max-err-all Ha],
-      [UCCSD, H#sub[4] (4e): geometries within 1.6 mHa], [#h4-ok (worst #h4-worst mHa)],
-      [HEA within 1.6 mHa: H#sub[2] / LiH (cold) / LiH (warm)], [#hea-h2-ok / #hea-lih-ok / #warm-ok],
-      [Equilibrium R, FCI = VQE vs HF: H#sub[2]], [#h2-req vs #h2-req-hf Å],
-      [Equilibrium R, FCI = VQE vs HF: LiH], [#lih-req vs #lih-req-hf Å],
+      [UCCSD max error, H#sub[2] + LiH curves], [#uccsd-max-err-all Ha],
+      [UCCSD on H#sub[4] (4e): points < 1.6 mHa], [#h4-ok (worst #h4-worst)],
+      [HEA < 1.6 mHa: H#sub[2] / LiH cold / warm], [#hea-h2-ok / #hea-lih-ok / #warm-ok],
+      [$R_"eq"$ H#sub[2]: FCI = VQE vs HF], [#h2-req vs #h2-req-hf Å],
+      [$R_"eq"$ LiH: FCI = VQE vs HF], [#lih-req vs #lih-req-hf Å],
       [Active-space error, LiH 6q / 10q], [#lih6-cas-max / #lih10-cas-max mHa],
       [Shots for σ < 1.6 mHa: H#sub[2] / LiH-6q], [#shots-chem-h2 / #shots-chem-lih],
-      [Error @ CNOT err. $10^(-3)$, H#sub[2]: JW → tapered], [#taper-h2-gain× lower],
-      [ZNE (Richardson) bias at $10^5$ shots/group], [#zne-unmit-bias → #zne-rich-bias mHa],
-      [ZNE shot-noise amplification (Rich. / linear)], [#zne-rich-amp× / #zne-lin-amp×],
+      [H#sub[2] error at $p_2 = 10^(-3)$: tapered vs JW], [#taper-h2-gain× lower],
+      [ZNE bias ($10^5$ shots/group)], [#zne-unmit-bias → #zne-rich-bias mHa],
+      [ZNE noise amplification, Rich. / lin.], [#zne-rich-amp× / #zne-lin-amp×],
     )
   ]
 
